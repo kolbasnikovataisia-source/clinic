@@ -1,0 +1,210 @@
+body {
+    background-color: #504c4c;
+    margin: 0;
+    padding: 0;
+    /* Убираем flex отсюда, он может ломать слои для абсолютных элементов */
+}
+
+.main-container {
+    position: relative; /* Создаем точку отсчета для слоев */
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+/* Внешний контейнер для отступа сверху */
+.photo {
+    display: flex;
+    justify-content: center;
+    padding-top: 150px;
+    position: relative;
+    z-index: 10; /* Над листьями */
+}
+
+/* Вертикальный стек: фото над текстом */
+.content-stack {
+    display: flex;
+    flex-direction: column; /* Элементы один под другим */
+    align-items: center;    /* Центрируем всё по горизонтали */
+    gap: 40px;             /* Расстояние между фото и текстом */
+    width: 100%;
+    max-width: 500px;      /* Ограничиваем общую ширину для красоты */
+}
+
+/* Стили рамки (как мы делали раньше) */
+.slideshow {
+    position: relative;
+    width: 400px;  /* Ширина рамки */
+    height: 500px; /* Высота рамки */
+    border: 8px solid #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.chistka {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: slide-cycle 9s infinite;
+}
+
+/* Текстовый блок */
+.photo-text {
+    text-align: center;
+    color: #ffffff;
+    font-family: sans-serif;
+    padding: 0 20px; /* Отступы по бокам, чтобы текст не лип к краям экрана */
+}
+
+.photo-text h2 {
+    color: #D5A1A1;
+    margin-bottom: 15px;
+}
+
+.photo-text p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: bold;
+    color: #e3bcbc;
+}
+
+/* Анимация смены фото */
+@keyframes slide-cycle {
+    0%, 5% { opacity: 0; }
+    10%, 33% { opacity: 1; }
+    38%, 100% { opacity: 0; }
+}
+
+.chistka:nth-child(1) { animation-delay: 0s; }
+.chistka:nth-child(2) { animation-delay: 3s; }
+.chistka:nth-child(3) { animation-delay: 6s; }
+
+@keyframes slide-cycle {
+    0%, 5% { opacity: 0; }
+    10%, 33% { opacity: 1; }
+    38%, 100% { opacity: 0; }
+}
+.content-overlay {
+    position: relative; 
+    z-index: 10;        /* Число выше, чем у .leaf-fall */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 150px; /* Отступ от верха страницы */
+    gap: 40px;          /* Расстояние между фото и текстом */
+}
+.leaf-fall {
+    position: absolute; /* Листья прилипли к контейнеру */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;        /* Листья на заднем плане */
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Ваш существующий код для .leaf и анимации оставляем без изменений */
+.leaf {
+    position: absolute;
+    top: -120px;
+    width: 70px; 
+    height: 90px;
+    background: linear-gradient(135deg, #e3bcbc 0%, #d5a1a1 100%);
+    border-radius: 100% 0 100% 10%; 
+    opacity: 0.95;
+    box-shadow: 2px 5px 15px rgba(0, 0, 0, 0.15);
+    animation: fall-fast linear infinite;
+}
+/* ... далее ваши стили nth-child и @keyframes ... */
+
+
+/* Разное положение и высокая скорость падения */
+.leaf:nth-child(1) { left: 5%;  transform: scale(1.1); animation-duration: 5s; animation-delay: 0s; }
+.leaf:nth-child(2) { left: 20%; transform: scale(0.7); animation-duration: 4s; animation-delay: 1.5s; }
+.leaf:nth-child(3) { left: 40%; transform: scale(1.4); animation-duration: 6s; animation-delay: 0.5s; }
+.leaf:nth-child(4) { left: 60%; transform: scale(0.9); animation-duration: 4.5s; animation-delay: 2s; }
+.leaf:nth-child(5) { left: 80%; transform: scale(1.2); animation-duration: 5.5s; animation-delay: 1s; }
+.leaf:nth-child(6) { left: 95%; transform: scale(0.8); animation-duration: 4.8s; animation-delay: 3s; }
+
+/* Быстрая и динамичная анимация */
+@keyframes fall-fast {
+    0% {
+        top: -150px;
+        transform: translateX(0) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        /* Лист пролетает весь экран намного быстрее */
+        top: 110vh;
+        /* Увеличили разлет в стороны и количество оборотов */
+        transform: translateX(150px) rotate(720deg) scale(0.8);
+        opacity: 0.2;
+    }
+}
+
+/* Важно для работы на длинных страницах */
+.conteiner {
+    position: relative;
+    overflow: hidden;
+}
+.back-link {
+    position: fixed;      /* Фиксируем на одном месте при скролле */
+    left: 20px;           /* Отступ слева */
+    top: 50%;             /* По центру по вертикали */
+    transform: translateY(-50%); /* Точное выравнивание по центру */
+    
+    text-decoration: none;
+    color: #d87093;       /* Розоватый цвет под ваш стиль */
+    background: rgba(255, 255, 255, 0.8); /* Полупрозрачный фон */
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 1px solid #ffe4e1;
+    font-weight: bold;
+    z-index: 1000;        /* Поверх всех элементов и листьев */
+    transition: 0.3s;
+    
+    /* Если нужно, чтобы текст шел вертикально (сверху вниз) */
+    /* writing-mode: vertical-rl; */ 
+}
+
+.back-link:hover {
+    background: #d87093;
+    color: white;
+    left: 25px;           /* Легкий эффект при наведении */
+}
+
+/* Адаптация для мобильных: на маленьких экранах лучше перенести наверх */
+@media (max-width: 600px) {
+    .back-link {
+        top: 20px;
+        left: 10px;
+        transform: none;
+        font-size: 14px;
+        padding: 5px 15px;
+    }
+}
+
+
+
+
+
+
+
+

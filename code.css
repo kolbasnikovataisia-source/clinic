@@ -1,0 +1,842 @@
+body {
+    background-color: #8b7373; /* Тёмный фон вокруг сайта */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center; /* Центрирует контейнер по горизонтали */
+    overflow-x: hidden;
+    padding-top: 120px; 
+}
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;    /* Отступ сверху от края браузера */
+    padding-bottom: 15px; /* Отступ снизу для симметрии */
+}
+
+
+.container {
+    /* 1. Цвет фона такой же, как у body */
+    background-color: #8b7373; 
+    
+    /* 2. Удаляем тень, которая создавала границы блока */
+    box-shadow: none; 
+    
+    /* 3. Остальные параметры для расположения */
+    display: flex;
+    flex-direction: column; /* Чтобы контент шел сверху вниз */
+    align-items: center;
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 20px 40px;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Oooh Baby'; /* Имя, которое вы даете шрифту */
+    src: url('OoohBaby-Regular.ttf') format('truetype'); /* Путь к файлу */
+    font-weight: normal;
+    font-style: normal;
+}
+.Nameclinic {
+    display: flex;          /* Включаем режим гибкого контейнера */
+    justify-content: flex-start; /* Прижимает содержимое к левому краю */
+    padding-left: 20px;     /* Небольшой отступ от самого края, чтобы не «прилипало» */
+    width: 100%;            /* Контейнер должен быть во всю ширину */
+    margin-top: -10px; 
+}
+
+.clinic-name {
+    font-family: "Oooh Baby"; /* Подключаем шрифт */
+    font-size: 60px;                  /* Рукописные шрифты обычно мельче, поэтому ставим размер больше */
+    color:#000000;                   /* Темно-коричневый или серый цвет для стиля */
+    font-weight: 400;                 /* У этого шрифта обычно один вес */
+    text-align: center;               /* Центрируем текст внутри контейнера */
+    margin: 20px 0;                   /* Отступы сверху и снизу */
+    margin-top: 0; /* Убирает отступ сверху */
+    padding-top: 0;
+}
+/* Стили навигационной панели */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.1);
+    /* Размытие (опционально, делает текст читабельнее, если под ним картинки) */
+    backdrop-filter: blur(5px);
+    /* Мягкие отступы */
+    padding: 15px 0;
+    /* Убираем тени и границы, чтобы фон не бросался в глаза */
+    border: none;
+    transition: background-color 0.3s ease;
+    position: fixed; /* Фиксирует шапку на экране */
+    top: 0;          /* Прижимает к самому верху */
+    left: 0;         /* Растягивает от левого края */
+    width: 100%;     /* Растягивает на всю ширину */
+    padding-top: 22px;
+    z-index: 1000;   /* Поднимает шапку над всеми остальными элементами (включая фон и карточки) */
+
+}
+
+.nav-list {
+    list-style-type: none; /* Убираем маркеры списка у пунктов меню */
+    display: flex;         /* Располагаем пункты меню в строку с помощью Flexbox */
+    padding:0;
+    margin: 0;           /* Убираем стандартные отступы списка */
+    justify-content: center;  /*всю группу по центру выравниваем*/
+    gap:20px; /*устанавливается равное расстояние друг от друга*/
+}
+
+.nav-item {
+    position: relative; /* Устанавливаем относительное позиционирование — нужно для корректного позиционирования выпадающего меню */
+}
+
+/* 1. Изменяем основной стиль ссылок */
+.nav-link {
+    display: block;               
+    color: black;                 
+    text-align: center;          
+    padding: 14px 20px;         /* Отступы оставляем для удобства клика */        
+    font-family: 'Playfair Display SC', serif; /* Применяем ваш шрифт */
+    font-weight: bold;
+    transition: color 0.3s;     /* Плавное изменение цвета текста */
+    font-size: 18px;
+    padding-top: 5px;    /* Уменьшаем отступ сверху */
+    padding-bottom: 15px; /* Можно оставить побольше снизу, чтобы панель не схлопнулась */
+    white-space: nowrap; 
+    text-decoration: none;
+    transition: all 0.3s ease; /* Чтобы уменьшение было плавным */
+}
+
+
+/* 2. ИСПРАВЛЯЕМ ЭТОТ БЛОК: убираем фон при наведении */
+.nav-link:hover {
+    background-color: transparent; /* Делаем фон прозрачным */
+    color: #ccc7c7;               /* Укажите цвет, на который должен меняться текст (например, цвет вашей панели) */
+}
+
+/* Показываем меню при наведении на родительский пункт (.nav-item) */
+.nav-item:hover .dropdown-menu {
+    display: block;
+}
+
+/* Стили выпадающего меню */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 180px;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    list-style: none;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    padding: 0; /* Убираем внутренние отступы у ul */
+    margin: 0; /* Убираем внешние отступы */
+}
+
+
+.dropdown-menu li {
+    width: 100%; /* Пункт списка занимает всю ширину родителя */
+    border-bottom: 1px solid #eaeaea; /* Если нужны разделители */
+}
+.dropdown-menu a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    width: 100%; /* Растягиваем на всю ширину */
+    box-sizing: border-box; /* Учитываем padding в ширине */
+}
+.dropdown-menu a:hover {
+    background-color: #ddd;        /* Меняем фон пункта меню на светло‑серый при наведении курсора — визуальная обратная связь */
+}
+@font-face {
+    font-family: 'Playfair Display SC';
+    src: url('PlayfairDisplaySC-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 1fr; 
+    grid-template-rows: 350px 350px; 
+    gap: 10px; 
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 100%; 
+    object-fit: cover; 
+    display: block;
+    
+}
+
+
+
+/* Девушка (левое верхнее фото) */
+.pic-1 {
+    grid-column: 1 / 2;
+    border-radius: 40px;
+}
+
+/* Кабинет справа (верхнее фото) */
+.pic-2 {
+    grid-column: 2 / 4; /* Занимает вторую и третью колонку */
+    border-radius: 40px;
+}
+
+
+/* Кабинет в центре (нижний ряд) */
+.pic-4 {
+    grid-column: 2 / 3;
+    border-radius: 40px;
+}
+
+/* Команда (нижнее правое, вертикальное) */
+.pic-5 {
+    grid-column: 3 / 4;
+    border-radius: 40px;
+}
+
+.Uslugi {
+    text-align: center; /* Выравниваем заголовок по центру */
+    margin-bottom: 50px; /* Отступ от заголовка до фото — 50 px */
+}
+.photo-grid2 {
+    display: flex;
+    justify-content: space-around; /* Равномерное распределение с отступами по краям */
+    flex-wrap: wrap; /* Перенос на новую строку при нехватке места */
+    gap: 20px; /* Фиксированный отступ между карточками */
+    padding: 20px;
+    width: 100%; /* Занимает всю ширину родителя */
+    box-sizing: border-box;
+}
+.photo-item {
+    position: relative; /* Устанавливаем контекст позиционирования */
+    text-align: center;
+    flex: 0 1 200px;
+    max-width: 320px;
+}
+/* Стили для изображений */
+.photo-grid2 img {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+/* Эффект увеличения при наведении */
+.photo-grid2 img:hover {
+    transform: scale(1.1);
+    z-index: 1;
+}
+/* Скрываем чекбоксы */
+.modal-checkbox {
+    display: none;
+}
+/* Стили модального окна (скрыто по умолчанию) */
+.modal {
+    display: none;
+    position: absolute;
+    z-index: 1000;
+    top: 100%; /* Располагаем окно под фото */
+    left: 50%;
+    transform: translateX(-50%); /* Центрируем по горизонтали */
+    margin-top: 10px; /* Отступ от фото */
+}
+/* Содержимое модального окна */
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 300px; /* Фиксированная ширина окна */
+    position: relative;
+    animation: modal-open 0.3s;
+}
+/* Кнопка закрытия */
+.close {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #333;
+}
+.close:hover {
+    color: #999;
+}
+/* Анимация появления окна */
+@keyframes modal-open {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Показываем модальное окно, когда чекбокс отмечен */
+.modal-checkbox:checked ~ .modal {
+    display: block;
+}
+.photo-caption {
+    text-align: center;
+    font-family: 'Playfair Display SC', serif; /* Указан основной шрифт и запасной вариант */
+    font-size: 26px; /* Требуемый размер */
+    margin-top: 8px;
+    color: #000000; /*черный цвет*/
+    line-height: 1.2; /* Улучшает читаемость */
+    margin-bottom: 0; /* Убираем лишний отступ снизу */
+}
+.AKCII {
+    text-align: center;
+    margin: 120px 0 40px 0; /* Было 80px сверху, теперь 120px */
+    font-size: 36px;
+    color: #000000; /* чёрный цвет */
+    font-weight: bold;
+}
+.photo-grid3 {
+    display: flex;
+    justify-content: space-between; /* Равномерное распределение по ширине */
+    flex-wrap: wrap; /* Перенос на новую строку, если не хватает места */
+    gap: 20px; /* Дополнительный отступ между элементами (на случай переноса) */
+    padding: 20px 0;
+}
+.photo-item2 {
+    text-align: center; /* Центрируем содержимое карточки */
+    flex: 1; /* Все карточки занимают равное пространство */
+    min-width: 200px; /* Минимальная ширина карточки (чтобы не сжимались слишком сильно) */
+}
+.photo-item2:hover .kar3 {
+    transform: scale(1.08); /* Увеличение на 8 % */
+}
+.kar3 {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: transform 0.3s ease; /* Плавный переход */
+}
+.photo-caption3 {
+    text-align: center;
+    font-family: 'Playfair Display SC', serif; /* Указан основной шрифт и запасной вариант */
+    font-size: 26px; /* Требуемый размер */
+    margin-top: 8px;
+    color: #000000; /*черный цвет*/
+    line-height: 1.2; /* Улучшает читаемость */
+    margin-bottom: 0; /* Убираем лишний отступ снизу */
+}
+.photo-caption4 {
+    color: #960F0F; /* Цвет текста */
+    font-family: 'Playfair Display SC', serif; /* Шрифт */
+    font-size: 48px; /* Размер текста (можно изменить) */
+    font-weight: bold; /* Жирное начертание (опционально) */
+    margin: 0; /* Убираем стандартные отступы у <p> */
+    text-align: center; /* Выравниваем по центру (если нужно) */
+}
+.SPECIALISTY {
+    text-align: center; /* Выравнивание текста по центру */
+    margin: 40px 0 30px 0; /* Отступы: сверху 40 px, снизу 30 px */
+    font-size: 36px; /* Размер шрифта */
+    color: #000000; /* Цвет текста */
+    font-weight: bold; /* Жирное начертание */
+}
+.photo-spec {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Выравнивание по верхнему краю */
+    gap: 30px; /* Уменьшил отступ, так как фото стали очень большими */
+    width: 100%;
+    flex-wrap: wrap;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.spec-item {
+    text-align: center;
+    flex: 0 1 auto;
+    max-width: 300px;
+}
+.photo {
+    width: 600px; 
+    max-width: 90%; 
+    height: auto;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+.spec-name {
+    margin-top: 25px;
+    font-family: 'Playfair Display SC', serif; /* Применяем нужный шрифт */
+    font-size: 26px; /* Размер по вашему запросу */
+    color: #000000;
+    text-transform: uppercase; /* SC обычно подразумевает заглавные буквы */
+    white-space: nowrap;
+}
+.application-form {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #f0f0f0; /* Светло-серый фон анкеты */
+    border-radius: 12px;
+    font-family: sans-serif;
+    color: #333;
+  }
+
+  .application-form h2 {
+    margin-top: 0;
+    color: #000000;
+  }
+  .form-group {
+    margin-bottom: 15px;
+  }
+  .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  /* Стили полей ввода */
+  .form-group input[type="text"],
+  .form-group input[type="tel"],
+  .form-group input[type="email"],
+  .form-group input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+  }
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  
+  .submit-btn:hover {
+    background-color: #333333;
+  }
+  /* Стилизация выпадающего списка */
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #ffffff;
+    cursor: pointer;
+    appearance: none; /* Убирает стандартную стрелку в некоторых браузерах */
+  }
+  
+  /* Добавим небольшую стрелочку справа для красоты */
+  .form-group {
+    position: relative;
+  }
+  .application-form h2 {
+  text-align: center;      /* Текст строго по центру */
+  width: 100%;             /* Растягиваем на всю ширину формы */
+  margin-top: 0;           /* Убираем лишний отступ сверху */
+  margin-bottom: 25px;     /* Расстояние до первого поля ввода */
+  font-family: serif;      /* Шрифт с засечками как на картинке */
+  letter-spacing: 1px;     /* Небольшой зазор между буквами */
+}
+
+/* Если вы хотите, чтобы заголовок был на розовом фоне ПЕРЕД серой плашкой: */
+.application-form {
+  background-color: #cecece; /* Серый цвет из примера */
+  padding: 30px;
+  border-radius: 25px;
+  max-width: 600px;
+  margin: 0 auto;           /* Центрирует саму форму на странице */
+}
+.reset-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: #333; /* Цвет кнопки */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Playfair Display SC', serif; /* Используем ваш шрифт */
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.reset-btn:hover {
+    background-color: #555; /* Цвет при наведении */
+}
+
+.main-footer {
+    width: 100%;
+    background-color: transparent; /* Делаем фон прозрачным, чтобы он совпадал с сайтом */
+    padding: 30px 0;               /* Отступы внутри, чтобы иконкам было «просторно» */
+    border-top: 1px solid #ddd;    /* Та самая тонкая линия (светло-серая) */
+    margin-top: 60px;              /* Хороший отступ сверху, чтобы отделить от контента */
+}
+.Kontakty{
+    text-align: center; /* Выравниваем заголовок по центру */
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 30px; /*отступ от фото*/
+}
+.kont {
+    display: flex;            /* Выстраивает элементы в ряд */
+    justify-content: center; /* Распределяет их на равном расстоянии друг от друга */
+    align-items: center;      /* Выравнивает все иконки по одной линии горизонтально */
+    width: 100%;              /* Растягивает контейнер на всю ширину страницы */
+    max-width: 1200px;        /* Опционально: ограничивает максимальную ширину, чтобы иконки не разлетались слишком далеко */
+    margin: 0 auto;           /* Центрирует сам контейнер */
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.kontakt {
+    display: flex;
+    flex-direction: column;      /* Иконка и текст стоят в ряд */
+    align-items: center;      /* Центрирует текст относительно иконки по вертикали */
+    gap: 15px;                /* Расстояние между иконкой и текстом */
+    text-align: center;
+    transition: transform 0.3s ease; /* Плавность анимации (0.3 секунды) */
+    cursor: pointer; /* Меняет курсор на "палец", чтобы было понятно, что это ссылка */
+    transform: none !important;
+    width: 70px;
+}
+.kontakt:hover img {
+    transform: scale(1.15); /* Увеличивается только фото */
+    width: 40px;  /* Задай нужный размер (например, 40px или 50px) */
+    height: 40px; /* Чтобы иконки были квадратными */
+    object-fit: contain; /* Чтобы картинка не сплющивалась */
+    margin-bottom: 8px;  /* Отступ от картинки до текста */
+}
+.kontakt img {
+    width: 35px;              /* Установите нужный размер иконок */
+    height: 35px;
+    transition: transform 0.3s ease; /* Плавность анимации */
+    margin-bottom: 5px;  /* Небольшой отступ до текста */
+    display: block;
+}
+.kontakt p {
+    transition: none; /* Гарантируем, что текст не будет анимироваться */
+    font-size: 12px;     /* Маленький аккуратный шрифт */
+    margin: 0;
+    color: #333;         /* Цвет текста */
+    font-weight: bold;   /* Можно сделать жирным для читаемости */
+    font-family: PlayfairDisplaySC-Bold;
+}
+/* Стили для текста (ваши классы) */
+.instagr, .telegr, .vkn, .YT {
+    margin: 0;
+    font-family: sanPlayfair Display SC;
+    font-size: 26px;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+/* Если у вас сверху есть фиксированное меню, 
+чтобы заголовок не залез под него, добавьте отступ: */
+.Uslugi {
+    scroll-margin-top: 100px; /* подберите число под высоту вашей шапки */
+}
+/* Общий контейнер для заголовка и блоков */
+.locations-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: PlayfairDisplaySC-Bold;
+}
+
+.main-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Флекс-обертка для карты и карточки */
+.flex-wrapper {
+    display: flex;
+    gap: 30px; /* Расстояние между картой и карточкой */
+    align-items: stretch; /* Растягивает оба блока по высоте самого высокого */
+}
+
+/* Карта (левая часть) */
+.map-container {
+    flex: 1.5; /* Карта будет чуть шире карточки */
+    border-radius: 30px;
+    overflow: hidden;
+    height: 500px; /* Высота должна совпадать с высотой в скрипте */
+    width: 100%;
+    height:400px;
+    max-width: 600;
+}
+
+/* Карточка (правая часть) */
+.info-card {
+    flex: 1;
+    background-color: #fff;
+    border-radius: 30px;
+    padding: 35px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Легкая тень как на фото */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.clinic-title {
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #4a3434;
+}
+
+.address-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.address-text p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.metro-text {
+    color: #999;
+    font-size: 14px;
+    margin-top: 4px !important;
+}
+
+.metro-text span {
+    color: #6383c9; /* Цвет точки метро */
+}
+
+.work-time {
+    border: 1px solid #eee;
+    width: fit-content;
+    padding: 6px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.phone-number {
+    font-size: 20px;
+    color: #201919; /* Приглушенный розовый цвет как на фото */
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.services {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+@media (max-width: 1200px) {
+    .container {
+        flex-direction: column;     /* Логотип теперь НАД меню */
+        gap: 15px;                  /* Расстояние между лого и меню */
+        text-align: center;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;            /* Пункты меню начнут переноситься, если не влезут */
+        justify-content: center;    /* Центрируем пункты меню */
+        gap: 10px 20px;             /* 10px между рядами, 20px между словами */
+    }
+}
+
+/* Для совсем маленьких экранов (телефонов) */
+@media (max-width: 600px) {
+    /* Основной контейнер: выстраиваем всё в одну строку */
+    .container {
+        justify-content: space-between; /* Лого и меню по разным краям */
+        align-items: flex-start; /* Выравнивание по верхней границе */
+        padding: 10px;
+    }
+
+    /* Заголовок: остается слева (убираем order, если он был) */
+    .Nameclinic {
+        text-align: center; 
+    }
+
+    /* Меню: встает справа */
+    .navbar {
+        order: 2;
+    }
+
+    /* Сетка ссылок: 3 колонки, остальное падает вниз */
+    .nav-list {
+        display: grid;
+        grid-template-columns: repeat(3, auto); /* Ровно 3 колонки */
+        gap: 8px 12px; /* Отступы между ссылками */
+        justify-items: end; /* Прижимаем текст внутри сетки вправо */
+    }
+
+    .nav-link {
+        font-size: 13px; /* Уменьшаем размер для мобильных */
+        white-space: nowrap; /* Чтобы слова не разрывались */
+    }
+
+    .clinic-name {
+        font-size: 18px; /* Компактный заголовок */
+        margin: 0;
+    }
+}
+@media (max-width: 600px) {
+    .Uslugi {
+        text-align: center; /* Центрирует текст внутри блока */
+        width: 100%;        /* Гарантирует, что заголовок занимает всю ширину */
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+        font-size: 24px; 
+    }
+ /* 2. Подписи под картинками (Чистка лица и т.д.) */
+ .photo-caption {
+    font-size: 16px;      /* Делаем шрифт компактнее */
+    text-align: center;
+}
+
+/* 3. Заголовок внутри всплывающего окна */
+.modal-content h3 {
+    font-size: 20px;      
+}
+
+/* 4. Описание услуги внутри всплывающего окна */
+.modal-content p {
+    font-size: 14px;      
+    line-height: 1.4;    /* Немного уменьшаем межстрочный интервал */
+}
+}
+@media (max-width: 600px) {
+    .AKCII {
+        text-align: center; /* Центрирует текст внутри строки */
+        width: 100%;        /* Растягивает заголовок на всю ширину, чтобы было от чего центрировать */
+        margin-top: 20px;   /* Добавляем небольшой отступ сверху для красоты */
+        margin-bottom: 20px;
+        font-size: 24px; 
+    }
+     /* Настраиваем шрифты внутри карточек акций */
+     .photo-caption4 { 
+        font-size: 18px; /* Уменьшаем размер скидки (-35%) */
+        margin-top: 10px;
+    }
+
+    .photo-caption3 { 
+        font-size: 14px; /* Уменьшаем название услуги (Чистка лица) */
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 600px) {
+    .SPECIALISTY {
+        text-align: center; /* Текст в центр */
+        font-size: 24px;    /* Уменьшенный размер шрифта */
+        width: 100%;        /* Чтобы заголовок занимал всю ширину для центровки */
+        margin-bottom: 20px; 
+    }
+    .photo-spec {
+        flex-direction: column; /* Выстраиваем в колонку */
+        align-items: center;
+        gap: 20px;
+    }
+
+    .spec-item {
+        width: 100%;
+        max-width: 280px; /* Ограничиваем ширину, чтобы фото не было на весь экран */
+    }
+
+    /* Уменьшение шрифтов */
+    .SPECIALISTY {
+        font-size: 24px; /* Уменьшенный заголовок */
+    }
+
+    .spec-name {
+        font-size: 15px; /* Уменьшенное имя */
+    }
+}
+@media (max-width: 600px) {
+    .application-form {
+        width: 100%;        /* Форма занимает всю ширину экрана */
+        max-width: 100%;    /* Убираем ограничения, если были */
+        padding: 15px;      /* Небольшие отступы от краев экрана */
+        box-sizing: border-box; /* Чтобы padding не раздувал форму шире экрана */
+    }
+
+    .form-group {
+        margin-bottom: 15px; /* Расстояние между блоками полей */
+    }
+
+    .form-group label {
+        display: block;      /* Текст надписи всегда сверху */
+        margin-bottom: 5px;
+        font-size: 14px;
+    }
+
+    .form-group input, 
+    .form-group select {
+        width: 100%;         /* Поля растягиваются на всю ширину */
+        padding: 12px;       /* Увеличиваем высоту поля для удобства клика */
+        font-size: 16px;     /* Размер шрифта 16px предотвращает авто-зум в iOS */
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .reset-btn {
+        width: 100%;         /* Кнопка на всю ширину */
+        padding: 15px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    h2 {
+        font-size: 20px;     /* Немного уменьшаем заголовок */
+        text-align: center;
+    }
+}
+@media (max-width: 600px) {
+    /* Уменьшаем ширину самого блока меню */
+    .dropdown-menu {
+        min-width: 100px !important; /* Было 180px, делаем значительно меньше */
+        padding: 5px 0;             /* Уменьшаем внутренние отступы блока */
+    }
+
+    /* Уменьшаем текст и отступы в ссылках (в 2-3 раза) */
+    .dropdown-menu a {
+        font-size: 10px !important;  /* Маленький размер шрифта */
+        padding: 4px 8px !important; /* Уменьшаем отступы, чтобы пункты были узкими */
+        line-height: 1.2;            /* Плотный межстрочный интервал */
+    }
+
+    /* Если нужно, чтобы иконки или маркеры тоже стали меньше */
+    .dropdown-menu li {
+        border-bottom: 0.5px solid #eaeaea; /* Делаем разделительную линию тоньше */
+    }
+}
+
+/* Для мобильных устройств: блоки встанут друг под друга */
+@media (max-width: 900px) {
+    .flex-wrapper {
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+
+
